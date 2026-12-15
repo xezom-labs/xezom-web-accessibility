@@ -1,31 +1,28 @@
-# Xezom Web Accessibility
+# Xezom Web Accessibility · Agent Skill
 
-Build accessible websites and web apps from the first design decision. This free, [MIT-licensed](LICENSE) Agent Skill helps coding assistants apply [WCAG 2.2](https://www.w3.org/TR/WCAG22/) Level A and AA guidance while they build your feature. No Xezom account, subscription or runtime dependency is required.
+**Help your AI coding agent build accessible websites and web apps from the first design decision.**
 
-[Install](#install) · [Try it](#try-it) · [Examples](#examples) · [Contribute](#contribute) · [Changelog](CHANGELOG.md)
+An **agent skill** is a folder of [instructions](SKILL.md), guides and examples for your coding agent. Once you install it, you can ask for a feature in your own words. Even if you never mention accessibility, the agent can use this skill to plan how someone will use the page, write the code and check the result.
+
+Free and [MIT-licensed](LICENSE). There’s no script to add to your site and no Xezom account required.
+
+[Install](#install) · [Try it](#try-it) · [Examples](#examples) · [Implementation guides](#implementation-guides) · **[Contribute](#contribute)**
 
 ## Try it
 
-> Build a bakery pickup page. Put the links behind a Menu button on phones. Add pickup instructions and let customers choose a time. The kitchen can reject a full slot.
+> Build a bakery pickup form. Ask for a name and a pickup time. The kitchen can reject a time if it fills up.
 
-Try opening the menu with Enter, tabbing to a link and pressing Escape. Where does focus land? After a rejected time, can you correct just that choice and save without retyping your name?
+**What should happen when a time fills up?** The customer should be able to choose another time without retyping their name. The skill guides the agent to connect the error to the time field, keep the other answers and make the correction possible by keyboard.
 
-[Try the pickup example](#examples) or ask your assistant to build this in your existing stack. The skill follows the task from design through a focused check.
+See it for yourself in the [local pickup demo](#examples). Try 9 am, then change just the time to 10 am.
 
-| When you ask for… | What the assistant considers |
-| --- | --- |
-| A new page or refactor | [Plan the interaction](SKILL.md), [identify the existing stack](references/integration.md) and preserve [semantic structure](references/structure.md). |
-| A component or icon | Use [native controls and visible labels](references/controls.md). Decide [what the image contributes](references/images.md) and give each action a useful name. |
-| A responsive layout | Preserve [contrast, focus, reflow and reduced motion](references/appearance.md) as content grows or moves. |
-| Mobile navigation or a dialog | Keep [keyboard access and visible state](references/navigation.md) together through opening, resizing and dismissal. |
-| A form or async update | [Keep drafts and explain errors](references/forms.md), protect against duplicate submissions and make retry possible. |
-| A fix | [Reproduce the failed action and retest](references/verification.md) without broadening the task. |
-
-The skill works on the web interface you ask about. It can also explain a design or review a snippet without edits. Its coverage is intentionally limited. It provides no site-wide audit, severity score or certification.
+**[Tell us where you got stuck](#contribute).** A sentence about what happened is enough.
 
 ## Install
 
-Install the full directory once in your project, including the references and examples. Start in your project root with Git available. The commands below follow the main branch. To pin a version, check out the desired published tag inside the clone. Review changes before updating.
+**Try it without installing.** Share [SKILL.md](SKILL.md) with your assistant, along with any linked files it needs. Paste the pickup request above.
+
+**Install for one project.** With Git installed, open a terminal in your project’s top-level folder. Choose one set of commands below. Copilot CLI users can choose either set.
 
 ### Codex
 
@@ -34,7 +31,9 @@ mkdir -p .agents/skills
 git clone https://github.com/xezom-labs/xezom-web-accessibility.git .agents/skills/xezom-web-accessibility
 ```
 
-Open a fresh session. [Codex](https://learn.chatgpt.com/docs/build-skills) can select the skill automatically. To request it directly, include `$xezom-web-accessibility` in your prompt. In one local trial, Codex CLI 0.178.0-alpha.5 loaded the skill for an ordinary request to build a neighborhood classes website. The generated page passed keyboard checks for mobile navigation, validation and retry in Chromium. Selection varies by prompt, host and settings.
+Start a fresh [Codex](https://learn.chatgpt.com/docs/build-skills) session in your project. Try this planning request to call the skill by name without changing code.
+
+> Use `$xezom-web-accessibility`. Plan a bakery pickup form with a name and pickup time. Explain how a customer can recover if a time fills up. Leave files unchanged.
 
 ### Claude Code
 
@@ -43,25 +42,60 @@ mkdir -p .claude/skills
 git clone https://github.com/xezom-labs/xezom-web-accessibility.git .claude/skills/xezom-web-accessibility
 ```
 
-Try `/xezom-web-accessibility` followed by your task. See [Claude Code skills](https://code.claude.com/docs/en/skills). Independent testing is pending.
+In [Claude Code](https://code.claude.com/docs/en/skills), start your prompt with `/xezom-web-accessibility` followed by your task.
 
-### GitHub Copilot and other assistants
+### GitHub Copilot CLI and other assistants
 
-[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) supports the project locations above. Reuse one installation and ask for the skill by name. For [VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) or another [Agent Skills](https://agentskills.io/specification) client, check its supported paths and invocation settings. These clients have not been independently tested.
+[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) can use either installation above. Start a fresh session and enter `/skills get xezom-web-accessibility` to check discovery. Ask Copilot to use the skill by name.
+
+For other [Agent Skills](https://agentskills.io/specification) clients, keep the skill folder intact. Look for `xezom-web-accessibility/SKILL.md` inside the folder your client scans.
+
+### Selection and updates
+
+Codex can select the skill automatically when you work on a website or web app. Selection depends on your prompt and settings.
+
+In one local trial, Codex CLI 0.178.0-alpha.5 selected this skill for an ordinary website request. The generated page passed keyboard checks for mobile navigation, validation and retry in Chromium. Other clients have not been independently tested.
+
+Each installation creates a separate Git repository inside your project. For a local setup, leave that folder out of your project’s commits. Run maintenance commands from inside the skill folder.
+
+- **Follow main.** Review the [changelog](CHANGELOG.md) and run `git pull --ff-only` while on `main`.
+- **Pin a version.** Run `git tag --list`, then `git switch --detach <tag>` with a tag from that list. Use `git switch main` to resume following the branch.
 
 ## Examples
 
-Open [pickup.html](assets/pickup.html) in a local browser with the other assets alongside it. The demo runs entirely on your device. No data is transmitted and it places no orders.
+### Pickup form and mobile navigation
+
+From your local copy of the skill, open [assets/pickup.html](assets/pickup.html) in a browser. Keep the other files in the same folder. The demo runs entirely on your device. No data is transmitted and it places no orders.
 
 1. At a narrow width, open Menu, move to a link, then press Escape. Try Skip to main content and Tab to Pickup instructions. Open and dismiss the dialog.
-2. Use a fictional name and select 9 am. The full slot produces a persistent field error. Choose 10 am to succeed.
-3. Choose 11 am to simulate a temporary outage. Activate Save pickup again. Check that your entries survived.
+2. Enter a fictional name, choose 9 am and activate **Save pickup**. Check for an error next to the time field. Choose 10 am and save again without retyping your name.
+3. Choose 11 am and save to simulate a temporary outage. Activate **Save pickup** again. Check that your entries survived.
 
 Adapt [the behaviors](assets/pickup.js) and [responsive styles](assets/pickup.css) individually. Replace the simulated operation with your own submission logic before using the pattern in a real app. Without JavaScript the demo keeps links and instructions available and explains why the form is unavailable.
+
+### Bakery hours and price calculator
 
 Open [bakery.html](assets/bakery.html) in a browser from your downloaded copy. Follow “Estimate bread prices” to [estimate.html](assets/estimate.html). Keep [bakery.css](assets/bakery.css) alongside both files. The calculator uses local JavaScript and places no orders.
 
 Adapt the hours list to your own content and heading depth. For the calculator, connect your own operation to the form and keep the label associated with its field. Recheck the theme and focus indicator in the destination page.
+
+## Implementation guides
+
+The skill targets relevant [WCAG 2.2 Level A and AA criteria](https://www.w3.org/TR/WCAG22/) for the feature you request. It works with the components and tests in your project. A focused check cannot establish site-wide conformance.
+
+| Development decision | Where to look |
+| --- | --- |
+| Which parts of the existing framework already manage focus and state? | [Framework integration](references/integration.md) |
+| How should people navigate the page and identify actions? | [Headings and landmarks](references/structure.md) · [Native controls and labels](references/controls.md) · [Images and icons](references/images.md) |
+| Will focus stay visible as content grows or the layout changes? | [Contrast, reflow and motion](references/appearance.md) · [Navigation and dialogs](references/navigation.md) |
+| What happens if someone submits twice or leaves before a response arrives? | [Form state and recovery](references/forms.md) · [Pickup regression tests](tests/pickup.cjs) |
+| How do I reproduce and verify a fix? | [Browser checks](references/verification.md) · [Run the example tests](CONTRIBUTING.md#run-relevant-checks) |
+
+**Try a source review**
+
+> Review the pickup form without editing or running it. If I move to another control while Save is pending, could a late error take focus away? Point to the code and suggest a keyboard test.
+
+Ask the agent to separate what it inferred from source, what it observed in a browser and what still needs a person using assistive technology. To evaluate the agent itself, try the [skill scenarios](tests/evaluation-scenarios.md) in a fresh session.
 
 ## Contribute
 
@@ -69,4 +103,4 @@ Adapt the hours list to your own content and heading depth. For the calculator, 
 
 See [contributing and local checks](CONTRIBUTING.md), [evaluation scenarios](tests/evaluation-scenarios.md), our [code of conduct](CODE_OF_CONDUCT.md) and [private security reporting](SECURITY.md).
 
-Maintained by [Xezom](https://www.xezom.com/).
+Maintained by [Xezom](https://www.xezom.com/). See the [changelog](CHANGELOG.md) or explore the [macOS agent skill](https://github.com/xezom-labs/xezom-macos-accessibility) for SwiftUI and AppKit.
