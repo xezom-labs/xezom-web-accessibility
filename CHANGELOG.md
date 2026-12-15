@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Explain how to install and invoke the agent skill, with a walkthrough of a pickup form that keeps the customer’s entries after an error.
+
 ## 0.2.0-rc.1 — 2026-12-15
 
 - Plan accessible interactions in the existing stack and check the rendered result. Includes guidance for image alternatives, SVGs, keyboard traversal, reflow, touch targets and reduced motion.
