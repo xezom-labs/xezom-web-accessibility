@@ -22,9 +22,25 @@ See it for yourself in the [local pickup demo](#examples). Try 9 am, then change
 
 **Try it without installing.** Share [SKILL.md](SKILL.md) with your assistant, along with any linked files it needs. Paste the pickup request above.
 
-**Install for one project.** With Git installed, open a terminal in your project’s top-level folder. Choose one set of commands below. Copilot CLI users can choose either set.
+**Install for one project.** Open a terminal in the top-level folder of your project. Choose the one-command installer or a Git clone. Use one method per skill to avoid duplicate copies.
 
-### Codex
+### One-command install
+
+With Git, npm and Node.js 22.20.0 or newer, run this command for **Codex**. For **Claude Code**, replace `codex` with `claude-code`. For **GitHub Copilot CLI**, use `github-copilot`.
+
+```sh
+npx --yes skills@1.11.0 add xezom-labs/xezom-web-accessibility --project --agent codex --yes --no-telemetry
+```
+
+This runs the [Vercel skills CLI](https://github.com/vercel-labs/skills) without confirmation prompts. Review [the instructions](SKILL.md) first. The command installs the current default branch in this project and records the revision in `skills-lock.json`. It disables CLI telemetry for this run.
+
+Check for `xezom-web-accessibility/SKILL.md` inside `.agents/skills` for Codex or Copilot CLI, or `.claude/skills` for Claude Code. Start a new session and try the prompt above. The installer was tested in fresh projects for all three agents. This checks the installed files only.
+
+### Install with Git
+
+Choose the commands for your agent below. Copilot CLI can use either location.
+
+#### Codex
 
 ```sh
 mkdir -p .agents/skills
@@ -35,7 +51,7 @@ Start a fresh [Codex](https://learn.chatgpt.com/docs/build-skills) session in yo
 
 > Use `$xezom-web-accessibility`. Plan a bakery pickup form with a name and pickup time. Explain how a customer can recover if a time fills up. Leave files unchanged.
 
-### Claude Code
+#### Claude Code
 
 ```sh
 mkdir -p .claude/skills
@@ -44,7 +60,7 @@ git clone https://github.com/xezom-labs/xezom-web-accessibility.git .claude/skil
 
 In [Claude Code](https://code.claude.com/docs/en/skills), start your prompt with `/xezom-web-accessibility` followed by your task.
 
-### GitHub Copilot CLI and other assistants
+#### GitHub Copilot CLI and other assistants
 
 [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) can use either installation above. Start a fresh session and enter `/skills get xezom-web-accessibility` to check discovery. Ask Copilot to use the skill by name.
 
@@ -54,9 +70,11 @@ For other [Agent Skills](https://agentskills.io/specification) clients, keep the
 
 Codex can select the skill automatically when you work on a website or web app. Selection depends on your prompt and settings.
 
-In one local trial, Codex CLI 0.178.0-alpha.5 selected this skill for an ordinary website request. The generated page passed keyboard checks for mobile navigation, validation and retry in Chromium. Other clients have not been independently tested.
+In one local trial, Codex CLI 0.178.0-alpha.5 selected this skill for an ordinary website request. The generated page passed keyboard checks for mobile navigation, validation and retry in Chromium. End-to-end behavior in other clients remains unverified.
 
-Each installation creates a separate Git repository inside your project. For a local setup, leave that folder out of your project’s commits. Run maintenance commands from inside the skill folder.
+**CLI installs.** Review the [release notes](https://github.com/xezom-labs/xezom-web-accessibility/releases) and run `npx skills@1.11.0 update xezom-web-accessibility --project` from the project root. Review changes to the installed files and lockfile.
+
+**Git clones.** Each clone creates a separate Git repository. For a local setup, leave that folder out of your project’s commits. Run these commands inside the clone.
 
 - **Follow main.** Review the [changelog](CHANGELOG.md) and run `git pull --ff-only` while on `main`.
 - **Pin a version.** Run `git tag --list`, then `git switch --detach <tag>` with a tag from that list. Use `git switch main` to resume following the branch.
@@ -98,6 +116,8 @@ The skill targets relevant [WCAG 2.2 Level A and AA criteria](https://www.w3.org
 Ask the agent to separate what it inferred from source, what it observed in a browser and what still needs a person using assistive technology. To evaluate the agent itself, try the [skill scenarios](tests/evaluation-scenarios.md) in a fresh session.
 
 ## Contribute
+
+[Find a good first issue](https://github.com/xezom-labs/xezom-web-accessibility/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [See where help is wanted](https://github.com/xezom-labs/xezom-web-accessibility/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 
 **Your experience using a website is enough to contribute.** [Describe an accessibility barrier](https://github.com/xezom-labs/xezom-web-accessibility/issues/new?template=accessibility.yml) or [suggest a change](https://github.com/xezom-labs/xezom-web-accessibility/issues/new/choose). A sentence in plain text is welcome. Omit private information. No code, screenshots or medical details are needed.
 
