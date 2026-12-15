@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-rc.1 — 2026-12-15
+
+- Plan accessible interactions in the existing stack and check the rendered result. Includes guidance for image alternatives, SVGs, keyboard traversal, reflow, touch targets and reduced motion.
+- Build responsive navigation with a skip link, keep focus through breakpoint changes and restore it on dialog dismissal.
+- Preserve input on rejection or temporary failure, connect errors to their fields, communicate pending and saved states and guard against duplicate submissions.
+- Try the local pickup example and run its Chromium regressions alongside the calculator tests. The demo simulates service responses. Actual zoom, other browser engines and assistive technology behavior remain unverified.
+
 ## 0.1.0-rc.1 — 2026-12-15
 
 First public release candidate of Xezom Web Accessibility.

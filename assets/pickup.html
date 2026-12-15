@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saturday pickup demo | Alder Street Bakery</title>
+  <link rel="stylesheet" href="bakery.css">
+  <link rel="stylesheet" href="pickup.css">
+  <script src="pickup.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header>
+    <p class="brand">Alder Street Bakery</p>
+    <nav aria-label="Bakery">
+      <button hidden id="toggle" type="button" aria-expanded="false" aria-controls="links">
+        <svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16">
+          <path d="M0 2H20 M0 8H20 M0 14H20" fill="none" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Menu
+      </button>
+      <ul id="links">
+        <li><a href="bakery.html#hours">Opening hours</a></li>
+        <li><a href="estimate.html">Bread prices</a></li>
+        <li><a href="pickup.html" aria-current="page">Pickup</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Saturday pickup</h1>
+    <p>Try this local demo with a made-up name. It sends no data and places no order.</p>
+    <p id="directions">Collect your bread at the side counter. Bring your pickup name.</p>
+    <button type="button" id="show-help" hidden>Pickup instructions</button>
+    <dialog aria-labelledby="help-title">
+      <h2 id="help-title">Pickup instructions</h2>
+      <div id="help-body"></div>
+      <form method="dialog">
+        <button autofocus>Close</button>
+      </form>
+    </dialog>
+    <p id="fallback">The interactive demo needs JavaScript. Saturday pickup runs from 9 to 11 am.</p>
+    <form id="pickup" hidden>
+      <div>
+        <label for="customer">Pickup name (required)</label>
+        <input id="customer" name="customer" required maxlength="50" autocomplete="off">
+        <p hidden id="customer-error" class="error"></p>
+      </div>
+      <div>
+        <label for="slot">Pickup time (required)</label>
+        <p id="hint">Try 9 am for a full slot or 11 am for a temporary outage.</p>
+        <select id="slot" name="slot" required aria-describedby="hint">
+          <option value="">Choose a time</option>
+          <option>9 am</option>
+          <option>10 am</option>
+          <option>11 am</option>
+        </select>
+        <p hidden id="slot-error" class="error"></p>
+      </div>
+      <button id="save" type="submit">Save pickup</button>
+    </form>
+    <p role="status" id="result"></p>
+  </main>
+</body>
+</html>

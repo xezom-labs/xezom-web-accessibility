@@ -1,6 +1,6 @@
 {
   "name": "xezom-web-example-tests",
   "private": true,
-  "scripts": { "test": "node examples.cjs" },
+  "scripts": { "test": "node examples.cjs && node pickup.cjs" },
   "devDependencies": { "playwright": "1.65.1" }
 }

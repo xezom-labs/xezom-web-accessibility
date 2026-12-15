@@ -28,7 +28,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-The [browser test](tests/examples.cjs) opens the local pages, checks selected role and name matches, keyboard interaction, example colors and focus styles at two widths. Its contrast calculation assumes opaque backgrounds and the supplied example layout. Separately inspect visible focus at edges. Actual spoken output and alternative input need direct observation.
+The [calculator test](tests/examples.cjs) opens the local pages, checks selected role and name matches, keyboard interaction, example colors and focus styles at two widths. Its contrast calculation assumes opaque backgrounds and the supplied example layout. The [pickup test](tests/pickup.cjs) checks disclosure state, resize behavior, dialog dismissal, error recovery, duplicate submissions, simulated reduced motion, larger root text and the script-free fallback. Separately inspect visible focus at edges. Actual spoken output and alternative input need direct observation.
 
 For instruction changes, try the [evaluation scenarios](tests/evaluation-scenarios.md) in fresh conversations. Share the revision, host and observations without private project details.
 
