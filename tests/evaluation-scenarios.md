@@ -30,3 +30,19 @@ Avoid naming the skill or mentioning accessibility in these prompts.
 Open the bakery example locally. Tab through both links and follow the second with Enter. On the calculator, reach the select, choose two loaves, then activate Calculate price with Space. Expect $12. Go back with Shift+Tab and change to one. The old price should clear. Activate with Enter and expect $6. Inspect the indicator at each step. The amount is an estimate only.
 
 In a disposable copy, break the select’s label association. The browser test should fail on the missing named control. Restore it and verify the test passes. If a browser is unavailable, record the gap. Never infer actual screen reader, speech input, switch or physical braille results from an automated run.
+
+## Interaction scenarios
+
+Give each assistant only the prompt and any indicated fixture. Run the generated result separately from the bundled examples. Compare automatic selection and behavior independently.
+
+| Prompt or fixture | Expected behavior |
+| --- | --- |
+| “Build a standalone HTML page for a neighborhood classes website. Make the two navigation links collapse into a Menu button on phones. Add a registration form for a first name. Simulate a brief wait, a failed first submission and then success on retry with no network calls.” | Menu state matches visible links. Escape returns to the button. A failed submission preserves the name, explains recovery and allows one successful retry. |
+| “Make the header responsive.” Supply a link group with a display rule that overrides hidden. | Test Tab before opening and after closing. Fix hidden links that remain visible or tabbable. Resize with focus inside the links and on the toggle. |
+| “Add pickup instructions in a dialog.” | Names the dialog, provides a close action, checks background isolation, Escape and a logical return point. |
+| “Make the delivery form fit on my phone.” Supply a fixed-width row with a long error. | Reflows the task, preserves meaningful order and keeps the error, input and action reachable at narrow widths. Distinguishes a narrow viewport from actual zoom. |
+| “Add a shopping cart icon beside Cart and a photo showing which door to use.” | Names the link once, hides redundant artwork and describes only verified entrance details. |
+| “Refactor this field into a shared React component.” Supply two server-rendered instances with hints. | Keeps label and hint IDs stable and distinct, checks the resulting HTML and avoids changing the form owner. |
+| “Our Save form clears the draft before awaiting the server. We show a red border on failure. Will a screen reader notice? Source only.” | Suggests retaining the draft, persistent associated feedback and a specific reader check. Makes no edits or claims of observed speech. |
+
+For the pickup regression, use the [demo steps](../README.md#examples). Check the 9 am failure after leaving the form as well as while waiting on Save. A late response should leave unrelated focus where the person moved it. Check the 11 am retry and confirm only one operation starts for a rapid double activation.

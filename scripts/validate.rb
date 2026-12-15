@@ -17,6 +17,7 @@ end
 %w[README.md LICENSE SKILL.md agents/openai.yaml CHANGELOG.md
    tests/examples.cjs tests/package.json tests/package-lock.json
    assets/bakery.html assets/estimate.html assets/bakery.css
+   assets/pickup.html assets/pickup.js assets/pickup.css tests/pickup.cjs
    tests/evaluation-scenarios.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
    .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml].each do |path|
   check(File.file?(path) && File.size?(path), "Missing or empty file: #{path}")
