@@ -1,0 +1,29 @@
+name: Validate contributions
+'on':
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate web skill
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate package and local links
+        run: ruby scripts/validate.rb
+      - name: Install locked test tools and Chromium
+        working-directory: tests
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium --only-shell
+      - name: Exercise the examples
+        run: npm --prefix tests test

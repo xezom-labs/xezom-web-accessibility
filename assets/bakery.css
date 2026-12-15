@@ -1,0 +1,28 @@
+body {
+  max-width: 40rem;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  font: 1.125rem/1.55 system-ui, sans-serif;
+  color: #312317;
+  background: #fffaf1;
+}
+header { border-bottom: 2px solid #855539; padding-bottom: 1.5rem; }
+.brand, dt, label, output { font-weight: 700; }
+.brand { margin-top: 0; color: #713319; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: #753510; text-underline-offset: 0.18em; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.18; }
+h2 { margin-top: 1.6em; }
+dd { margin: 0 0 0.75rem; }
+form { display: grid; justify-items: start; gap: 1rem; }
+button, select {
+  font: inherit;
+  color: #312317;
+  background: white;
+  border: 2px solid #713319;
+  border-radius: 0.4rem;
+  padding: 0.55em 1em;
+}
+button { background: #713319; color: white; cursor: pointer; }
+button:hover { background: #50200e; }
+:focus-visible { outline: 3px solid #004db3; outline-offset: 4px; }

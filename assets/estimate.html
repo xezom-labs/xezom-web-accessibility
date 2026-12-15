@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bread price calculator | Alder Street Bakery</title>
+  <link rel="stylesheet" href="bakery.css">
+</head>
+<body>
+  <header>
+    <p class="brand">Alder Street Bakery</p>
+    <a href="bakery.html">Bakery hours and location</a>
+  </header>
+  <main>
+    <h1>Bread price calculator</h1>
+    <p>Country sourdough costs $6 per loaf. This estimate places no order.</p>
+    <form id="estimate">
+      <label for="loaves">Number of loaves</label>
+      <select id="loaves" name="loaves">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+      </select>
+      <button type="submit">Calculate price</button>
+      <output for="loaves" id="price"></output>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector('#estimate');
+    const loaves = form.elements.namedItem('loaves');
+    const price = document.querySelector('#price');
+    loaves.addEventListener('change', () => { price.value = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const count = Number(loaves.value);
+      price.value = 'Total for ' + count + (count === 1 ? ' loaf' : ' loaves') + ' — $' + (count * 6);
+    });
+  </script>
+</body>
+</html>

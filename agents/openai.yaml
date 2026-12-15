@@ -1,0 +1,7 @@
+interface:
+  display_name: "Xezom Web Accessibility"
+  short_description: "Build accessible websites and web app interfaces"
+  default_prompt: "Use $xezom-web-accessibility to build a bakery page with opening hours and a price calculator."
+
+policy:
+  allow_implicit_invocation: true

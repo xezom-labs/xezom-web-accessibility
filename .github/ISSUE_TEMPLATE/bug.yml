@@ -1,0 +1,21 @@
+name: "Bug report"
+description: "Report incorrect instructions or a broken example."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Use fictional data and leave out private details. A text description is enough. [Report security concerns privately](https://github.com/xezom-labs/xezom-web-accessibility/security/advisories/new)."
+  - type: textarea
+    id: summary
+    attributes:
+      label: "What went wrong?"
+      description: "Describe what you tried, what happened and what you expected."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Steps to reproduce"
+      description: "Include a small example or the relevant file if available."
+    validations:
+      required: false
