@@ -72,6 +72,15 @@ async function checkExample(page) {
   await tabTo(calculate);
   await key('Enter');
   assert.equal(await result.textContent(), 'Total for 1 loaf — $6');
+  // A visible label should activate the field as well as name it.
+  const label = page.getByText('Number of loaves', { exact: true });
+  await label.click();
+  assert.ok(await quantity.evaluate(el => document.activeElement === el));
+  // A stale aria-label can conceal the missing visible association.
+  await label.evaluate(el => el.removeAttribute('for'));
+  assert.equal(await quantity.count(), 0, 'Quantity name must come from its visible label');
+  await label.evaluate(el => el.htmlFor = 'loaves');
+  assert.equal(await quantity.count(), 1);
   assert.deepEqual(errors, []);
 }
 
