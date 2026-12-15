@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.0-rc.2 — 2026-12-15
 
+- Install the skill in one command for Codex, Claude Code or GitHub Copilot CLI. Verified the installed instructions, guides, examples and agent metadata in isolated projects with skills CLI 1.11.0. This packaging check does not establish automatic selection or task completion.
+- Find first contributions and testing requests from the README.
 - Explain how to install and invoke the agent skill, with a walkthrough of a pickup form that keeps the customer’s entries after an error.
 
 ## 0.2.0-rc.1 — 2026-12-15
