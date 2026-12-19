@@ -30,6 +30,13 @@ npm test
 
 The [calculator test](tests/examples.cjs) opens the local pages, checks selected role and name matches, keyboard interaction, example colors and focus styles at two widths. Its contrast calculation assumes opaque backgrounds and the supplied example layout. The [pickup test](tests/pickup.cjs) checks disclosure state, resize behavior, dialog dismissal, error recovery, duplicate submissions, simulated reduced motion, larger root text and the script-free fallback. Separately inspect visible focus at edges. Actual spoken output and alternative input need direct observation.
 
+The [workflow test](tests/workflows.cjs) exercises tabs, search races, sorting and an actual loopback POST. It injects test-only axe-core into selected states, prints incomplete checks for review and verifies a missing label is detected in a disposable page. Only Chromium inspects the selected tab through the browser accessibility tree. WebKit starts with programmatic tab focus because keyboard preferences vary. To repeat this suite in two more engines, run these commands from `tests`.
+
+```sh
+./node_modules/.bin/playwright install firefox webkit
+node workflows.cjs firefox webkit
+```
+
 For instruction changes, try the [evaluation scenarios](tests/evaluation-scenarios.md) in fresh conversations. Share the revision, host and observations without private project details.
 
 ## Review and credit

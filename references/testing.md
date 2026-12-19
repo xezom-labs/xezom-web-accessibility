@@ -1,0 +1,18 @@
+# Turn a task into regression tests
+
+Use [the project’s existing checks](verification.md). Generate a test around a user-visible result and one likely failure. Start from a known URL, state and locale. Define the expected saved data and next keyboard target before changing the code. Reproduce the defect, patch the narrow cause, rerun the same test and one neighboring path. For new behavior, demonstrate the test can detect a broken variant in a disposable fixture.
+
+## Choose evidence to match the question
+
+1. At component level mount two instances. Exercise default and overridden names, slots, invalid and disabled states. Assert unique relationships, callback counts, state after rerender and focus after removal. A passing component test leaves portal or layout issues on the page open.
+2. In a real browser use [Playwright](https://playwright.dev/docs/accessibility-testing) role and name queries for user-visible targets. Use keyboard events from a natural start for traversal. Inspect actual focus and stored results separately. For a defect tied to timing, hold requests with a controllable promise or route and resolve them out of order. Cover late rejection, cancellation, double submit and retry. Avoid arbitrary sleeps.
+3. Compare the source label with rendered markup and the browser’s accessibility inspector. Inspect computed name sources, role, description, current state, relationships, ignored nodes and active descendant while closed, open and invalid. Check whether CSS, a portal or shadow boundary removed or duplicated an element. A DOM snapshot is a separate kind of evidence from a platform accessibility tree.
+4. When available, run axe-core against the settled initial view and independently against changed states such as open dialogs or errors. See the [test-only integration](../tests/workflows.cjs). Review affected nodes, rule applicability and incomplete results manually. Check keyboard reachability, useful wording, focus visibility, data integrity and reader output independently. Avoid global exclusions and claims based on zero violations.
+5. Repeat the same fixture and steps in supported engines. Record browser build, operating system, input, locale and any simulated preferences. Playwright WebKit is distinct from shipping Safari. If support diverges, reduce to the smallest failing element or API member, check the installed versions and choose a native fallback. Verify the fallback by withholding the feature in a fixture.
+6. Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for criterion text, level and exceptions. Consult the specification for permitted semantics, the [APG](https://www.w3.org/WAI/ARIA/apg/) for design patterns and framework documentation for the installed release. Check the publication status before treating draft advice as a requirement. State the remaining uncertainty if sources are unavailable.
+
+## Worked checks
+
+The [schedule and server tests](../tests/workflows.cjs) cover a sorted table, independent active and selected tabs, stale results and form recovery without client scripts. Where relevant add the [layout matrix](layout-input.md) and a [direct input check](media-and-assistance.md). Make fixture data disposable and keep test dependencies separate from the shipped application.
+
+For changes to the skill, use [fresh-session scenarios](../tests/evaluation-scenarios.md). Compare ordinary requests, an explicit invocation and an unrelated task in separate sessions with the same host and configuration. Record a confirmed read, a confirmed exclusion or unknown from the available trace. A well-built result alone does not establish selection. Keep manually supplied instructions separate from automatic discovery.

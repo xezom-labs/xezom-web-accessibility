@@ -97,6 +97,12 @@ Open [bakery.html](assets/bakery.html) in a browser from your downloaded copy. F
 
 Adapt the hours list to your own content and heading depth. For the calculator, connect your own operation to the form and keep the label associated with its field. Recheck the theme and focus indicator in the destination page.
 
+### Sort and search the class schedule
+
+Open [the schedule](assets/schedule.html) from a local copy. Use the arrow keys to explore the tabs, then Enter or Space to switch panels. Search for “rye”, clear the search and change the time order. Disable JavaScript in a test browser and both sections remain readable.
+
+The [workflow tests](tests/workflows.cjs) also start a disposable local server. A customer can correct an unavailable pickup time without retyping their name, even with scripts disabled.
+
 ## Implementation guides
 
 The skill targets relevant [WCAG 2.2 Level A and AA criteria](https://www.w3.org/TR/WCAG22/) for the feature you request. It works with the components and tests in your project. A focused check cannot establish site-wide conformance.
@@ -108,6 +114,8 @@ The skill targets relevant [WCAG 2.2 Level A and AA criteria](https://www.w3.org
 | Will focus stay visible as content grows or the layout changes? | [Contrast, reflow and motion](references/appearance.md) · [Navigation and dialogs](references/navigation.md) |
 | What happens if someone submits twice or leaves before a response arrives? | [Form state and recovery](references/forms.md) · [Pickup regression tests](tests/pickup.cjs) |
 | How do I reproduce and verify a fix? | [Browser checks](references/verification.md) · [Run the example tests](CONTRIBUTING.md#run-relevant-checks) |
+
+For more complex projects, see [interactive widgets](references/widgets.md), [search and data](references/data-and-live.md), [transactions and authentication](references/transactions.md), [layout and alternative input](references/layout-input.md), [media and assistive technology](references/media-and-assistance.md), [framework-specific patterns](references/frameworks.md) and [test generation](references/testing.md).
 
 **Try a source review**
 
