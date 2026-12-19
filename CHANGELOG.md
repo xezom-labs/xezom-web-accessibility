@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Keep keyboard focus on Save when someone leaves and returns before a pickup error arrives.
+- Prevent horizontal overflow at narrow widths with enlarged and spaced text. Show the complete price list if the calculator script cannot run.
 - Add implementation and verification guides for widgets, forms, data, media, adaptive layouts and framework integrations.
 - Add a progressively enhanced class schedule and test server-rendered form recovery, stale search results, keyboard interaction and selected accessibility rules.
 

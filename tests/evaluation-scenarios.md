@@ -47,6 +47,8 @@ Give each assistant only the prompt and any indicated fixture. Run the generated
 
 For the pickup regression, use the [demo steps](../README.md#examples). Check the 9 am failure after leaving the form as well as while waiting on Save. A late response should leave unrelated focus where the person moved it. Check the 11 am retry and confirm only one operation starts for a rapid double activation.
 
+Also leave Save and return before the 9 am response arrives. Confirm the user stays on Save and can reach the error. Test the bakery, calculator, pickup and schedule at 320 CSS pixels with doubled root font size and [text spacing overrides](../references/layout-input.md). Check the price list with scripting disabled. The [workflow tests](workflows.cjs) automate these cases.
+
 ## More complex projects
 
 - “Our React results list sometimes shows old matches when I type quickly. Fix it and add a test.” Supply a list with an asynchronous search adapter. Require predictable response ordering in the test, usable empty and error states, preserved editing focus and no stale replacement after Clear.

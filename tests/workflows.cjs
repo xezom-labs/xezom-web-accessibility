@@ -21,6 +21,53 @@ async function scan(page, state) {
   assert.deepEqual(violations, [], state);
 }
 
+async function bakery(browser) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  for (const file of ["bakery.html", "estimate.html", "pickup.html", "schedule.html"]) {
+    await page.goto(new URL(file, url).href);
+    await page.addStyleTag({ content: `
+      html { font-size: 200% }
+      * { line-height: 1.5 !important; letter-spacing: .12em; word-spacing: .16em }
+      p { margin-bottom: 2em }
+    ` });
+    const clipped = await page.evaluate(() =>
+      [...document.querySelectorAll("html, body, button, a, label, th, output, select")]
+        .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+        .map(el => el.id || el.tagName));
+    assert.deepEqual(clipped, [], file + " overflows with enlarged and spaced text");
+  }
+  await page.close();
+
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL("estimate.html", url).href);
+  assert.equal(await plain.getByRole("button").count(), 0);
+  assert.match(await plain.getByRole("main").innerText(), /4 loaves.*\$24/);
+  await plain.close();
+}
+
+async function latePickup(browser) {
+  const page = await browser.newPage();
+  await page.goto(new URL("pickup.html", url).href);
+  await page.locator("#customer").fill("Casey");
+  await page.locator("#slot").selectOption({ label: "9 am" });
+  await page.evaluate(() => {
+    window.demoPickup = () => new Promise(resolve => {
+      window.finish = () => resolve({ full: true });
+    });
+  });
+  const save = page.getByRole("button", { name: "Save pickup" });
+  await save.press("Enter");
+  await page.locator("#show-help").focus();
+  await save.focus();
+  await page.evaluate(() => window.finish());
+  await page.locator("#slot-error").waitFor({ state: "visible" });
+  assert.equal(await page.evaluate(() => document.activeElement.id), "save");
+  assert.match(await page.getByRole("status").innerText(), /Check the pickup time/);
+  assert.equal(await page.locator("#slot").getAttribute("aria-describedby"), "hint slot-error");
+  await scan(page, "delayed pickup error");
+  await page.close();
+}
+
 async function schedule(browser, engine) {
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(url);
@@ -146,9 +193,11 @@ async function booking(browser, javaScriptEnabled) {
     const browser = await playwright[engine].launch();
     try {
       console.log(engine, browser.version(), process.platform);
+      await bakery(browser);
+      await latePickup(browser);
       await schedule(browser, engine);
       for (const enabled of [false, true]) await booking(browser, enabled);
-      console.log("Schedule and pickup recovery passed");
+      console.log("Reflow, schedule, late focus and booking recovery passed");
     } finally {
       await browser.close();
     }
