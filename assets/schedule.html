@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Classes at Hill Street Bakery</title>
+  <link rel="stylesheet" href="bakery.css">
+  <style>
+    body { overflow-wrap: anywhere; }
+    [role=tablist] { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+    [aria-selected=true] { text-decoration: underline double; text-underline-offset: .2em; }
+    input, button { max-width: 100%; font: inherit; box-sizing: border-box; }
+    #filter input { display: block; width: 100%; padding: .4em; margin: .5rem 0 1rem; }
+    table { width: 100%; table-layout: fixed; }
+    th, td { text-align: start; padding: .5rem; border-bottom: 1px solid; }
+    th button { padding: .4em; }
+    caption { font-weight: bold; margin-bottom: .5rem; }
+  </style>
+  <script defer src="schedule.js"></script>
+</head>
+<body>
+<main>
+  <h1>Bakery classes</h1>
+  <div id="tabs" hidden>
+    <button id="classes" aria-controls="schedule">Classes</button>
+    <button id="access" aria-controls="visit">Access</button>
+  </div>
+  <section id="schedule">
+    <h2>Saturday schedule</h2>
+    <div id="filter" hidden>
+      <label for="query">Find a class</label>
+      <input type="search" id="query">
+      <button id="clear">Clear</button>
+      <p role="status"></p>
+    </div>
+    <table>
+      <caption>Classes by start time</caption>
+      <thead><tr><th scope="col" id="sort">Time</th><th scope="col">Class</th></tr></thead>
+      <tbody>
+        <tr><td>9 am</td><td>Sourdough</td></tr>
+        <tr><td>11 am</td><td>Brioche</td></tr>
+        <tr><td>2 pm</td><td>Rye</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="visit">
+    <h2>Visiting the bakery</h2>
+    <p>The step-free entrance faces Hill Street. Adjustable work tables are available in every class.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -7,7 +7,7 @@ Use the existing form, validation and server conventions. Keep a working native 
 - Keep the label stable, the editable value separate and any format hint visible. Reference the hint by ID with `aria-describedby`. For personal data use appropriate native input types and autocomplete tokens.
 - Retain native constraints where suitable. Only take over browser validation when equivalent feedback is ready. Validate on the server too. On failure identify the field in text, explain the correction if known, mark the field invalid and include its error ID alongside existing hint IDs. Never rely on a red outline or a disappearing toast.
 - Clear obsolete errors and invalid state on correction. Keep other errors, hints and all valid input. Avoid announcing every keystroke. With one failure, focus the field when that helps recovery. With several, consider a focused summary containing links to fields in document order. Let the user revisit each message.
-- When a response arrives late, avoid taking focus from someone who moved elsewhere. Give feedback near the original task. A service outage belongs to the operation, not an individual field.
+- When a response arrives late, avoid taking focus from someone who moved elsewhere. Track whether focus left while waiting, including a trip away and back to the same button. Comparing the final active element with the starting one misses that case. Give feedback near the original task. A service outage belongs to the operation, not an individual field.
 
 ## One submission path
 

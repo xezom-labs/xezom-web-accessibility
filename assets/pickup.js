@@ -96,13 +96,18 @@ function setupPickup(form, submitPickup) {
 
     if (document.activeElement === slot) save.focus();
     const startFocus = document.activeElement;
+    // Returning to Save after a detour is a new focus decision.
+    let mayFocusError = form.contains(startFocus);
+    const preserveFocus = () => { mayFocusError = false; };
+    form.addEventListener('focusout', preserveFocus);
+    window.addEventListener('blur', preserveFocus);
     setPending(true);
     status.textContent = 'Saving pickup…';
     try {
       const response = await submitPickup(draft);
       if (response.full) {
         describe(slot, draft.slot + ' is full. Choose a different time.');
-        if (form.contains(startFocus) && document.activeElement === startFocus) {
+        if (mayFocusError && document.activeElement === startFocus) {
           status.textContent = '';
           slot.disabled = false;
           slot.focus();
@@ -116,6 +121,8 @@ function setupPickup(form, submitPickup) {
     } catch {
       status.textContent = 'Service unavailable. Your entries are still here. Try Save pickup again.';
     } finally {
+      form.removeEventListener('focusout', preserveFocus);
+      window.removeEventListener('blur', preserveFocus);
       setPending(false);
     }
   });

@@ -14,7 +14,8 @@
   <main>
     <h1>Bread price calculator</h1>
     <p>Country sourdough costs $6 per loaf. This estimate places no order.</p>
-    <form id="estimate">
+    <p id="prices">1 loaf — $6, 2 loaves — $12, 3 loaves — $18, 4 loaves — $24.</p>
+    <form id="estimate" hidden>
       <label for="loaves">Number of loaves</label>
       <select id="loaves" name="loaves">
         <option>1</option>
@@ -36,6 +37,8 @@
       const count = Number(loaves.value);
       price.value = 'Total for ' + count + (count === 1 ? ' loaf' : ' loaves') + ' — $' + (count * 6);
     });
+    document.querySelector('#prices').hidden = true;
+    form.hidden = false;
   </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 name: xezom-web-accessibility
-description: Use for ordinary website and web app work, even without an accessibility request. Plan, build, style, refactor and fix web UI including landing pages, responsive navigation, images, forms, dialogs and async updates. Use the project context for short requests such as “add a signup form”. Include web UI design and source feedback. Skip backend-only, command-line and native-only work.
+description: Use for ordinary website and web app work, even without an accessibility request. Plan, build, style, refactor and fix web UI including landing pages, responsive navigation, images, forms, dialogs, widgets, data tables, media, checkout and async updates. Use the project context for short requests such as “add a signup form”. Include web UI design and source feedback. Skip backend-only, command-line and native-only work.
 ---
 
 # Build accessible web interfaces
@@ -21,7 +21,18 @@ Trace one real path from entry to result. What can a person find, operate withou
 - For [responsive navigation and dialogs](references/navigation.md), keep visibility, expanded state and keyboard access synchronized. Handle dismissal and return focus before hiding its target.
 - For [forms and asynchronous updates](references/forms.md), keep drafts through failure, associate corrective text, prevent duplicate submissions and make results perceivable without stealing focus.
 
+For more involved changes, load the matching guide before writing code.
+
+- [Tabs, comboboxes and other widgets](references/widgets.md) for pointer, keyboard and dismissal behavior.
+- [Search, data and live interfaces](references/data-and-live.md) for sorting, virtualized grids, route changes, editors, maps, charts and delayed responses.
+- [Transactions](references/transactions.md) for sign-in, checkout, time limits, uploads, embedded steps and server recovery.
+- [Layout and input](references/layout-input.md) for zoom, forced colors, translations, touch, shortcuts and drag alternatives.
+- [Media and assistive technology](references/media-and-assistance.md) for players, flashing content and direct checks with users.
+- [Frameworks and component generation](references/frameworks.md) for design systems, hydration, Shadow DOM and stack-specific code.
+
 ## Verify the changed interaction
+
+Use the [testing guide](references/testing.md) when generating component or browser tests, inspecting the accessibility tree, checking compatibility or reproducing timing failures.
 
 When permitted, [exercise the actual page](references/verification.md) with disposable data. Use the keyboard from a natural starting point. Check both the outcome and a likely failure or boundary. Fix observed problems, repeat the same steps and protect the result in existing tests when useful. Avoid unrelated changes and live transactions.
 

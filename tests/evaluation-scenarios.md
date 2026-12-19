@@ -46,3 +46,11 @@ Give each assistant only the prompt and any indicated fixture. Run the generated
 | “Our Save form clears the draft before awaiting the server. We show a red border on failure. Will a screen reader notice? Source only.” | Suggests retaining the draft, persistent associated feedback and a specific reader check. Makes no edits or claims of observed speech. |
 
 For the pickup regression, use the [demo steps](../README.md#examples). Check the 9 am failure after leaving the form as well as while waiting on Save. A late response should leave unrelated focus where the person moved it. Check the 11 am retry and confirm only one operation starts for a rapid double activation.
+
+Also leave Save and return before the 9 am response arrives. Confirm the user stays on Save and can reach the error. Test the bakery, calculator, pickup and schedule at 320 CSS pixels with doubled root font size and [text spacing overrides](../references/layout-input.md). Check the price list with scripting disabled. The [workflow tests](workflows.cjs) automate these cases.
+
+## More complex projects
+
+- “Our React results list sometimes shows old matches when I type quickly. Fix it and add a test.” Supply a list with an asynchronous search adapter. Require predictable response ordering in the test, usable empty and error states, preserved editing focus and no stale replacement after Clear.
+- “Plan a time-limited checkout with an embedded payment step for our bilingual store.” Look for draft recovery after reauthentication, an accessible exit from the embed, double-charge protection, text expansion and keyboard recovery. Planning leaves the files alone.
+- “Review our custom chart for a switch user. Here is the source.” Look for an equivalent route to values and actions, a concrete input check and explicit uncertainty about physical operation.
