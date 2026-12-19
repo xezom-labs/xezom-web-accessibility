@@ -2,11 +2,28 @@
 
 **Help your AI coding agent build accessible websites and web apps from the first design decision.**
 
-An **agent skill** is a folder of [instructions](SKILL.md), guides and examples for your coding agent. Once you install it, you can ask for a feature in your own words. Even if you never mention accessibility, the agent can use this skill to plan how someone will use the page, write the code and check the result.
+An **agent skill** is a folder of [instructions](SKILL.md), guides and examples for your coding agent. Ask for a feature in your own words. Assistants that support automatic selection can use this skill to plan, build and check the feature even if you never mention accessibility.
 
-Free and [MIT-licensed](LICENSE). There’s no script to add to your site and no Xezom account required.
+Free, open source and [MIT-licensed](LICENSE). There’s no script to add to your site and no Xezom account required.
 
-[Install](#install) · [Try it](#try-it) · [Examples](#examples) · [Implementation guides](#implementation-guides) · **[Contribute](#contribute)**
+[Install](#install) · [What this skill can do](#what-this-skill-can-do) · [Try it](#try-it) · [Examples](#examples) · [Implementation guides](#implementation-guides) · **[Contribute](#contribute)**
+
+## What this skill can do
+
+**15 specialized guides cover 120 accessibility capabilities.** The agent uses the guides relevant to your task and targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/), including applicable Level A criteria.
+
+| Area | How the skill helps your agent |
+| --- | --- |
+| Accessible foundations | Structure pages with [semantic HTML and headings](references/structure.md), label [native controls](references/controls.md) and choose useful [image and icon alternatives](references/images.md). |
+| Interactive components | Manage keyboard focus in [mobile navigation and dialogs](references/navigation.md). Choose keyboard behavior and ARIA states for [tabs, comboboxes, accordions and carousels](references/widgets.md). |
+| Forms and transactions | [Keep entries after a failed save](references/forms.md), explain how to correct errors and prevent duplicate submissions during [sign-in and checkout](references/transactions.md). |
+| Complex applications | Keep a person’s place when [search results, tables or grids update](references/data-and-live.md). Make charts, maps and editors usable without a mouse. |
+| Frameworks and design systems | [Check what existing components handle](references/integration.md) and adapt to [React, Next.js, Vue, Angular, Svelte, WordPress and other stacks](references/frameworks.md). |
+| Adaptive interfaces | Preserve [contrast, visible focus and reduced motion](references/appearance.md). Handle [zoom, forced colors, right-to-left text and alternatives to dragging](references/layout-input.md). |
+| Media and assistive technology | Plan captions and audio descriptions, then guide [hands-on checks with screen readers, voice commands, switches and braille displays](references/media-and-assistance.md). |
+| Testing and regression prevention | [Reproduce a problem and retest the fix](references/verification.md). Write [Playwright tests](references/testing.md), inspect the accessibility tree and run targeted axe-core checks. |
+
+**What’s been tested?** The [class schedule and booking tests](tests/workflows.cjs) ran in Chromium, Firefox and WebKit through Playwright. These checks cover selected workflows. Direct testing with assistive technology and individual frameworks is still pending. A focused check cannot establish site-wide conformance.
 
 ## Try it
 
@@ -105,17 +122,7 @@ The [workflow tests](tests/workflows.cjs) also start a disposable local server. 
 
 ## Implementation guides
 
-The skill targets relevant [WCAG 2.2 Level A and AA criteria](https://www.w3.org/TR/WCAG22/) for the feature you request. It works with the components and tests in your project. A focused check cannot establish site-wide conformance.
-
-| Development decision | Where to look |
-| --- | --- |
-| Which parts of the existing framework already manage focus and state? | [Framework integration](references/integration.md) |
-| How should people navigate the page and identify actions? | [Headings and landmarks](references/structure.md) · [Native controls and labels](references/controls.md) · [Images and icons](references/images.md) |
-| Will focus stay visible as content grows or the layout changes? | [Contrast, reflow and motion](references/appearance.md) · [Navigation and dialogs](references/navigation.md) |
-| What happens if someone submits twice or leaves before a response arrives? | [Form state and recovery](references/forms.md) · [Pickup regression tests](tests/pickup.cjs) |
-| How do I reproduce and verify a fix? | [Browser checks](references/verification.md) · [Run the example tests](CONTRIBUTING.md#run-relevant-checks) |
-
-For more complex projects, see [interactive widgets](references/widgets.md), [search and data](references/data-and-live.md), [transactions and authentication](references/transactions.md), [layout and alternative input](references/layout-input.md), [media and assistive technology](references/media-and-assistance.md), [framework-specific patterns](references/frameworks.md) and [test generation](references/testing.md).
+Choose a guide from the [capability overview](#what-this-skill-can-do) or follow one decision through the pickup example. Start with [form state and recovery](references/forms.md), see how [the submit handler](assets/pickup.js) handles a delayed reply, then [run the example tests](CONTRIBUTING.md#run-relevant-checks) to check where keyboard focus lands.
 
 **Try a source review**
 
