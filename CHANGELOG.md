@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0-rc.1 — 2026-12-18
 
 - Keep keyboard focus on Save when someone leaves and returns before a pickup error arrives.
 - Prevent horizontal overflow at narrow widths with enlarged and spaced text. Show the complete price list if the calculator script cannot run.
